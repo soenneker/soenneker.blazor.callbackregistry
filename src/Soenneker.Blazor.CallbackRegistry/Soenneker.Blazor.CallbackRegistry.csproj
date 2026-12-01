@@ -48,7 +48,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.147" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1952" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1953" />
         <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2804" />
     </ItemGroup>
     <ItemGroup>
