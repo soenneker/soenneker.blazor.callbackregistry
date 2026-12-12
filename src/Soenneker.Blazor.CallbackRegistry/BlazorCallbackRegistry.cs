@@ -64,6 +64,7 @@ public sealed class BlazorCallbackRegistry : IBlazorCallbackRegistry
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentNullException.ThrowIfNull(callback);
+        ArgumentNullException.ThrowIfNull(typeInfo);
 
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
@@ -82,6 +83,7 @@ public sealed class BlazorCallbackRegistry : IBlazorCallbackRegistry
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentNullException.ThrowIfNull(callback);
+        ArgumentNullException.ThrowIfNull(typeInfo);
 
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
@@ -156,9 +158,21 @@ public sealed class BlazorCallbackRegistry : IBlazorCallbackRegistry
             _callbacks.Clear();
         }
 
-        await _moduleImportUtil.DisposeContentModule(_module);
-        await _cancellationScope.DisposeAsync();
-        await _gate.DisposeAsync();
+        try
+        {
+            await _moduleImportUtil.DisposeContentModule(_module);
+        }
+        finally
+        {
+            try
+            {
+                await _cancellationScope.DisposeAsync();
+            }
+            finally
+            {
+                await _gate.DisposeAsync();
+            }
+        }
     }
 
     private void ThrowIfDisposed()
